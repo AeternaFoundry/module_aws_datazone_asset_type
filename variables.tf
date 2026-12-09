@@ -13,6 +13,8 @@ Optional:
         - required (optional)
         - type_identifier (required)
         - type_revision (required)
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -27,6 +29,9 @@ EOT
       type_identifier = string
       type_revision   = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 

@@ -16,5 +16,12 @@ resource "aws_datazone_asset_type" "datazone_asset_types" {
       type_revision   = forms_input.value.type_revision
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
